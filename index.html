@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <h1 class="text-center text-primary mt-2 mb-4">Product Management System</h1>
+    <div class="container">
+        <div class="row">
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="text" class="form-control" id="ProductName"
+                    placeholder="name@example.com">
+                <div class="alert alert-danger d-none" role="alert">
+                    product name should start with capital letter and at least 2 characters!
+                </div>
+                <label for="ProductName">Product Name</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="number" class="form-control" id="ProductPrice"
+                    placeholder="123">
+                <div class="alert alert-danger d-none" role="alert">
+                    The price should be at least 10 to 100!
+                </div>
+                <label for="ProductPrice">Product Price</label>
+            </div>
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="text" class="form-control" id="ProductCategory"
+                    placeholder="123">
+                <div class="alert alert-danger d-none" role="alert">
+                    The category must be one of the following: (mobile, tv, screen, laptop)!
+                </div>
+                <label for="ProductCategory">Product Category</label>
+            </div>
+            <div class="form-floating">
+                <textarea oninput="validateProductInputs(this)" class="form-control" placeholder="Leave a comment here"
+                    id="ProductDesc"></textarea>
+                <div class="alert alert-danger d-none" role="alert">
+                    Description must be in English letters only, can include spaces and basic punctuation, and must be
+                    between 10 and 200 characters.
+                </div>
+                <label for="ProductDesc">Product Description</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input oninput="validateProductInputs(this)" type="file" class="form-control" id="ProductImage"
+                    placeholder="123">
+                <div class="alert alert-danger d-none" role="alert">
+                    Please upload a valid image file (PNG, JPG, JPEG, GIF)!
+                </div>
+                <label for="ProductImage">Product Image</label>
+            </div>
+
+        </div>
+        <button id="addBtn" class="btn btn-primary mt-2 d-block ms-auto" onclick="addProduct()" disabled>Add</button>
+        <button id="updateBtn" class="btn btn-primary mt-2 ms-auto d-block d-none" onclick="updateProduct()">Save
+            Updates</button>
+
+    </div>
+    <div class="container">
+
+        <div class="form-floating my-3">
+            <input oninput="searchProducts(this.value)" type="search" class="form-control" id="ProductSearch"
+                placeholder="123">
+            <label for="ProductSearch">Search Product Name ...</label>
+        </div>
+
+        <div class="table-responsive"> <!-- show horizontal scroll -->
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <th scope="col">#NO.</th>
+                        <th scope="col">Image</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Actions</th>
+
+                    </tr>
+                </thead>
+                <tbody id="myRow">
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
